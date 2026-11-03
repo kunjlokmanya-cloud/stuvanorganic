@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { ArrowUpRight, Sprout } from "lucide-react";
+
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <div className="container footer-main">
+        <div className="footer-brand">
+          <Link className="brand brand-inverse" href="/">
+            <span className="brand-mark" aria-hidden="true">S</span>
+            <span className="brand-name"><strong>STUVAN</strong><small>ORGANICS LLP</small></span>
+          </Link>
+          <p>Agricultural products and practical information for farmers and agricultural businesses.</p>
+        </div>
+        <div className="footer-column">
+          <h2>Explore</h2>
+          <Link href="/about">About us</Link>
+          <Link href="/solutions">Agricultural solutions</Link>
+          <Link href="/products">Our products</Link>
+          <Link href="/crop-guide">Crop guide</Link>
+        </div>
+        <div className="footer-column">
+          <h2>Resources</h2>
+          <Link href="/knowledge">Knowledge centre</Link>
+          <Link href="/research">Research &amp; field results</Link>
+          <Link href="/dealers">Dealer &amp; distributor</Link>
+          <Link href="/contact">Contact us</Link>
+        </div>
+        <div className="footer-contact">
+          <span className="eyebrow eyebrow-light">Let’s connect</span>
+          <p>For product, business and general enquiries, get in touch with the STUVAN team.</p>
+          <Link className="footer-link" href="/contact">Contact STUVAN <ArrowUpRight size={16} /></Link>
+        </div>
+      </div>
+      <div className="container footer-bottom">
+        <span>© {new Date().getFullYear()} STUVAN ORGANICS LLP</span>
+        <span className="footer-note"><Sprout size={14} /> Information published subject to confirmation</span>
+        <Link href="/privacy">Privacy</Link>
+      </div>
+    </footer>
+  );
+}
