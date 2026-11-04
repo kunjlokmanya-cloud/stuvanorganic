@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Sprout } from "lucide-react";
 
 export function SiteFooter() {
@@ -7,8 +8,13 @@ export function SiteFooter() {
       <div className="container footer-main">
         <div className="footer-brand">
           <Link className="brand brand-inverse" href="/">
-            <span className="brand-mark" aria-hidden="true">S</span>
-            <span className="brand-name"><strong>STUVAN</strong><small>ORGANICS LLP</small></span>
+            <Image
+              className="brand-logo"
+              src="/stuvan-logo.png"
+              alt="STUVAN Organics home"
+              width={3375}
+              height={2250}
+            />
           </Link>
           <p>Agricultural products and practical information for farmers and agricultural businesses.</p>
         </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Search, ShoppingBag } from "lucide-react";
 
 const links = [
@@ -15,11 +16,14 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="header-inner container">
         <Link className="brand" href="/" aria-label="STUVAN Organics home">
-          <span className="brand-mark" aria-hidden="true">S</span>
-          <span className="brand-name">
-            <strong>STUVAN</strong>
-            <small>ORGANICS LLP</small>
-          </span>
+          <Image
+            className="brand-logo"
+            src="/stuvan-logo.png"
+            alt=""
+            width={3375}
+            height={2250}
+            priority
+          />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map(([label, href]) => (

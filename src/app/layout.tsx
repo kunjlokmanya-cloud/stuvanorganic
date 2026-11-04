@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   },
   description:
     "Explore agricultural products, practical farming information and business enquiries from STUVAN ORGANICS LLP.",
+  icons: {
+    icon: "/stuvan-logo.png",
+  },
   robots: { index: false, follow: false },
 };
 
