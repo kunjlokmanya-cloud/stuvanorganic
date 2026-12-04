@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
+import { products } from "@/data/products";
 
 export const metadata: Metadata = {
-  title: "Agricultural Products",
-  description: "Browse the STUVAN ORGANICS LLP agricultural product catalogue.",
+  title: "Agricultural Product Catalogue",
+  description:
+    "View approved STUVAN ORGANICS LLP agricultural products and make a product enquiry.",
 };
 
 export default function ProductsPage() {
@@ -29,6 +31,23 @@ export default function ProductsPage() {
           <div className="notice catalogue-notice">
             Product names, categories, photographs, prices, pack sizes and technical specifications have not yet been supplied for publication. The catalogue will be populated when STUVAN confirms these details.
           </div>
+          {products.length > 0 ? (
+            <div className="grid-3 product-grid">
+              {products.map((product) => (
+                <article className="product-card" key={product.name}>
+                  <div className="product-card-image" aria-hidden="true" />
+                  <div className="product-card-content">
+                    <span>{product.category}</span>
+                    <h2>{product.name}</h2>
+                    <p>{product.description}</p>
+                    {product.packaging?.length ? <small>Packaging: {product.packaging.join(", ")}</small> : null}
+                    {product.sizes?.length ? <small>Available sizes: {product.sizes.join(", ")}</small> : null}
+                    <Link className="inline-link" href="/contact">Make an enquiry <ArrowUpRight size={15} /></Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
           <div className="empty-state products-empty">
             <span className="empty-leaf"><Search size={21} /></span>
             <h3>No products published yet</h3>
@@ -38,6 +57,7 @@ export default function ProductsPage() {
               <Link className="button button-outline" href="/dealers">Bulk &amp; dealer enquiry <ArrowUpRight size={16} /></Link>
             </div>
           </div>
+          )}
         </div>
       </section>
     </>

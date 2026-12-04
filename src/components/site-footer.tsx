@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Sprout } from "lucide-react";
+import { companyAddress } from "@/data/site-profile";
 
 export function SiteFooter() {
   return (
@@ -35,6 +36,7 @@ export function SiteFooter() {
         <div className="footer-contact">
           <span className="eyebrow eyebrow-light">Let’s connect</span>
           <p>For product, business and general enquiries, get in touch with the STUVAN team.</p>
+          <address className="footer-address">{companyAddress}</address>
           <Link className="footer-link" href="/contact">Contact STUVAN <ArrowUpRight size={16} /></Link>
         </div>
       </div>

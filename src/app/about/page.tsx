@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Leaf, ShieldCheck, Sprout } from "lucide-react";
+import Image from "next/image";
+import {
+  FileCheck2,
+  Leaf,
+  ShieldCheck,
+  Sprout,
+} from "lucide-react";
+import {
+  associatedVentures,
+  credentials,
+  teamMembers,
+} from "@/data/site-profile";
 
 export const metadata: Metadata = {
-  title: "About STUVAN",
-  description: "Learn about STUVAN ORGANICS LLP and its agriculture-first digital presence.",
+  title: "About STUVAN ORGANICS LLP",
+  description:
+    "Learn about STUVAN ORGANICS LLP, its agriculture-first focus and associated business ventures.",
 };
 
 const pillars = [
@@ -21,8 +32,8 @@ export default function AboutPage() {
       </section>
       <section className="section">
         <div className="container about-layout">
-          <div className="about-heading"><span className="eyebrow">Our company</span><h2 className="section-title">Clear information starts with a clear purpose.</h2></div>
-          <div className="about-copy"><p>The public website is being developed to help farmers and agricultural businesses discover product information, find relevant resources and contact STUVAN.</p><p>Detailed company background, leadership profiles, quality commitments and other company credentials will be added after STUVAN provides and approves the source information.</p><div className="notice">Company history, certifications, manufacturing details and performance claims are intentionally not stated until confirmed.</div></div>
+          <div className="about-heading"><span className="eyebrow">Company profile</span><h2 className="section-title">An agriculture-focused corporate presence.</h2></div>
+          <div className="about-copy"><p>STUVAN ORGANICS LLP presents an accessible point of contact for agricultural products, information and business enquiries.</p><p>The company website is structured around clear agricultural communication, responsible presentation of verified information and direct routes for farmers, dealers and business partners to connect with STUVAN.</p></div>
         </div>
       </section>
       <section className="section section-soft">
@@ -32,7 +43,83 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="section">
-        <div className="container about-bottom"><div><span className="eyebrow">Business information</span><h2 className="section-title">Details are being confirmed.</h2><p className="section-intro">Official company profile, address and business credentials will be added after approval.</p></div><Link className="button" href="/contact">Contact STUVAN <ArrowRight size={16} /></Link></div>
+        <div className="container">
+          <div className="section-topline">
+            <div>
+              <span className="eyebrow">Leadership</span>
+              <h2 className="section-title">Our Leadership</h2>
+              <p className="section-intro">Experience. Innovation. Research. Sustainability.</p>
+            </div>
+          </div>
+          <div className="leadership-grid">
+            {teamMembers.map((member) => (
+              <article className="leader-card" key={member.name} tabIndex={0}>
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"
+                />
+                <div className="leader-card-overlay">
+                  <h3>{member.name}</h3>
+                  <strong>{member.title}</strong>
+                  <span>{member.role}</span>
+                  <p>{member.bio}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section section-soft">
+        <div className="container">
+          <div className="credentials-heading">
+            <div>
+              <span className="eyebrow">Credentials</span>
+              <h2 className="section-title">Registration and regulatory status</h2>
+            </div>
+            <p>Approved registration and regulatory credential status.</p>
+          </div>
+          <div className="grid-3 credentials-grid">
+            {credentials.map((credential) => (
+              <article className="credential-card" key={credential.name}>
+                <span className="credential-icon"><FileCheck2 size={21} /></span>
+                <h3>{credential.name}</h3>
+                <span className="credential-status">{credential.status}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container">
+          <div className="section-topline">
+            <div>
+              <span className="eyebrow">STUVAN ecosystem</span>
+              <h2 className="section-title">Associated business ventures</h2>
+              <p className="section-intro">STUVAN ORGANICS LLP remains the primary identity of this website.</p>
+            </div>
+          </div>
+          <div className="grid-3 ventures-grid">
+            {associatedVentures.map((venture) => (
+              <article className="venture-card" key={venture.name}>
+                <div className="venture-logo">
+                  <Image
+                    src={venture.image}
+                    alt={venture.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"
+                  />
+                </div>
+                <div className="venture-card-copy">
+                  <h3>{venture.name}</h3>
+                  <p>{venture.vertical}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="association-note">The names above are presented as associated business ventures. Registered relationships and corporate ownership will be described only after confirmation.</p>
+        </div>
       </section>
     </>
   );
